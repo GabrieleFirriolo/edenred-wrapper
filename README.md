@@ -9,11 +9,25 @@ l'automazione del portale.
 ## Inizio
 
 ```bash
-git clone <indirizzo-del-repo> edenred-wrapper && cd edenred-wrapper && claude
+git clone https://github.com/GabrieleFirriolo/edenred-wrapper edenred-wrapper && cd edenred-wrapper && claude
 ```
 
 Poi scrivi `/edenred`: Claude installa il necessario, ti chiede l'indirizzo del portale e
 ti fa fare il primo login. Password e OTP li scrivi solo tu, nella finestra del portale.
+
+### Solo Claude Desktop (uso quotidiano dalla chat)
+
+```bash
+git clone https://github.com/GabrieleFirriolo/edenred-wrapper ~/edenred-wrapper
+~/edenred-wrapper/setup-desktop.sh
+```
+
+Lo script installa tutto, chiede l'indirizzo del portale e collega Claude Desktop. Poi:
+Cmd+Q su Claude Desktop, riaprilo, crea un Progetto con le istruzioni di
+`desktop/istruzioni-progetto.md` (lo script le copia negli appunti) e scrivi *"apri il
+portale Edenred"*. Claude si ferma al riepilogo: conferma e pagamento li fai tu.
+**Paga dal tuo browser normale**, non dalla finestra Chromium: il gateway salva in un log
+locale il contenuto delle richieste inviate.
 
 ## Uso
 
