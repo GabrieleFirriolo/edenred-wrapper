@@ -29,18 +29,11 @@ disponibile, oppure `.venv` o `config.env` mancano → **Setup**. Altrimenti →
 3. Chiedi: *"Qual è l'indirizzo con cui entri nel Portale Clienti Edenred, dove fai gli
    ordini? Copialo dalla barra degli indirizzi, solo l'indirizzo."* Deve iniziare con
    `https://`; togli tutto dopo `?`. Scrivilo in `config.env` → `PORTAL_URL=`.
-   Lascia vuoti `ALLOWED_HOSTS` (si ricava dall'indirizzo) e `ALLOW_PATTERNS`.
-   Imposta `RECORD_HAR=1`: le prove del primo giorno vengono registrate sul Mac per
-   sviluppare la versione API (vedi l'ultima sezione). Dillo all'utente in una riga.
-4. Collegamento:
-   - **Claude Code**: è già in `.mcp.json`. L'utente chiude (`/exit`), riapre `claude` qui,
-     approva il server "edenred" se richiesto, controlla con `/mcp`.
-   - **Claude Desktop** (se lo usa): aggiungi a
-     `~/Library/Application Support/Claude/claude_desktop_config.json`, dopo averne fatto
-     una copia di backup, sotto `mcpServers`:
-     `"edenred": {"command": "<assoluto>/.venv/bin/python", "args": ["<assoluto>/gateway/gateway.py", "serve"]}`.
-     Poi Cmd+Q e riapri Claude Desktop.
-   - claude.ai nel browser non è supportato (bisognerebbe esporre su internet l'accesso al portale).
+   Lascia vuoti `ALLOWED_HOSTS` (si ricava dall'indirizzo), `ALLOW_PATTERNS` e `RECORD_HAR`.
+4. Collegamento: il server è già in `.mcp.json`. L'utente chiude questa sessione e ne apre
+   una nuova in questa cartella (scheda Code di Claude Desktop, oppure `claude` da
+   terminale), approva il server "edenred" se richiesto, controlla con `/mcp`.
+   claude.ai nel browser non è supportato.
 5. Nella nuova sessione: `session_status` apre la finestra Chromium. Se `logged_out`, dì
    *"Fai login nella finestra che si è aperta (anche l'OTP), poi scrivimi 'fatto'"*.
    Se il login passa da un altro dominio e la pagina non carica, aggiungi quel dominio ad
@@ -52,7 +45,6 @@ disponibile, oppure `.venv` o `config.env` mancano → **Setup**. Altrimenti →
    passaggi intermedi e premi **Rifiuta** sulla conferma finale. Non arriva niente a Edenred."*
 8. Spiega in tre righe: come chiedere un ordine; che prima di ogni salvataggio o invio si
    apre la pagina Approvazioni con una notifica; che nel dubbio si rifiuta.
-9. Chiudi la registrazione (sezione "Dati per la versione API").
 
 ## Uso: preparare un ordine
 
@@ -71,6 +63,7 @@ disponibile, oppure `.venv` o `config.env` mancano → **Setup**. Altrimenti →
    è giusto."*
 6. Se la pagina non avanza è in attesa: guarda `approval_status`. `approved` → leggi l'esito
    (numero ordine) e riportalo. `rejected`/`timeout` → **non riprovare**, chiedi cosa cambiare.
+   Dopo la conferma approvata ricorda all'utente di pagare dal suo browser normale, non da Chromium.
 7. Se richieste innocue (ricerche, bozze) chiedono approvazione ogni volta, suggerisci di
    guardare `.venv/bin/python -I tools/har_struttura.py ~/.edenred-gateway/mutations.log`
    e aggiungerle ad `ALLOW_PATTERNS` solo se l'utente lo chiede. Mai conferme o pagamenti.
