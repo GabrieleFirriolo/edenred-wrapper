@@ -6,34 +6,26 @@ salvato o inviato finché non premi tu "Approva"**. Funziona con Claude Code e C
 Desktop su Mac. Wrapper non ufficiale: verifica che il contratto Edenred consenta
 l'automazione del portale.
 
-## Inizio
+## Inizio (Claude Desktop, scheda Code)
 
-```bash
-git clone https://github.com/GabrieleFirriolo/edenred-wrapper edenred-wrapper && cd edenred-wrapper && claude
-```
+1. Scheda **Code**, apri la tua home e scrivi:
+   `clona https://github.com/GabrieleFirriolo/edenred-wrapper in ~/edenred-wrapper`
+2. Apri una nuova sessione Code sulla cartella `~/edenred-wrapper` e scrivi `/edenred`:
+   Claude installa il necessario, ti chiede l'indirizzo del portale e ti fa fare il primo
+   login. Password e OTP li scrivi solo tu, nella finestra del portale.
 
-Poi scrivi `/edenred`: Claude installa il necessario, ti chiede l'indirizzo del portale e
-ti fa fare il primo login. Password e OTP li scrivi solo tu, nella finestra del portale.
-
-### Solo Claude Desktop (uso quotidiano dalla chat)
-
-```bash
-git clone https://github.com/GabrieleFirriolo/edenred-wrapper ~/edenred-wrapper
-~/edenred-wrapper/setup-desktop.sh
-```
-
-Lo script installa tutto, chiede l'indirizzo del portale e collega Claude Desktop. Poi:
-Cmd+Q su Claude Desktop, riaprilo, crea un Progetto con le istruzioni di
-`desktop/istruzioni-progetto.md` (lo script le copia negli appunti) e scrivi *"apri il
-portale Edenred"*. Claude si ferma al riepilogo: conferma e pagamento li fai tu.
-**Paga dal tuo browser normale**, non dalla finestra Chromium: il gateway salva in un log
-locale il contenuto delle richieste inviate.
+Con il terminale è lo stesso: `git clone …`, `cd edenred-wrapper && claude`, poi `/edenred`.
+Modalità permessi: Manual o Auto, mai Bypass.
 
 ## Uso
 
-Chiedi per esempio *"prepara l'ordine buoni pasto di dicembre come quello di novembre"*.
-Prima di ogni salvataggio o invio si apre la pagina **Approvazioni** con una notifica:
-controlla e premi **Approva** o **Rifiuta**. Nel dubbio rifiuta.
+Apri una sessione Code su `~/edenred-wrapper` e chiedi per esempio *"prepara l'ordine
+buoni pasto di dicembre come quello di novembre"*. Prima di ogni salvataggio o invio si
+apre la pagina **Approvazioni** con una notifica: controlla e premi **Approva** o
+**Rifiuta**. Nel dubbio rifiuta.
+
+**Paga dal tuo browser normale**, non dalla finestra Chromium: il gateway salva in un log
+locale il contenuto delle richieste inviate.
 
 ## Contenuto
 
